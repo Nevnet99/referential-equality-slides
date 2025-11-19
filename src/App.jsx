@@ -48,6 +48,16 @@ const Slide1 = () => (
     <p className="text-xl mt-12 text-gray-400">
       Use the Left/Right Arrow Keys to Navigate
     </p>
+
+    {/* QR Code: Top Right, Hover Scale */}
+    <div className="absolute top-12 right-12 flex flex-col items-center bg-gray-800/50 p-4 rounded-xl border border-gray-700 transition-transform duration-300 hover:scale-150 origin-top-right z-50 cursor-pointer">
+       <img 
+          src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://github.com/Nevnet99/referential-equality-slides/blob/main/src/App.jsx&color=22d3ee&bgcolor=111827" 
+          alt="QR Code to Source Code"
+          className="rounded-lg shadow-lg mb-2 w-32 h-32"
+        />
+        <p className="text-gray-400 font-mono text-xs">Source Code</p>
+    </div>
   </SlideLayout>
 );
 
@@ -480,35 +490,48 @@ const Slide15_QA = () => (
 );
 
 
+// Slide 16: Links
 const Slide16_Links = () => (
   <SlideLayout title="Further Reading & Links">
-    <ul className="list-disc list-inside space-y-4">
-      <li>
-        <a href="https://react.dev/reference/react/useMemo" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:text-cyan-500 underline transition duration-150">
-          Official React Docs: <code>useMemo</code>
-        </a>
-      </li>
-      <li>
-        <a href="https://react.dev/reference/react/useCallback" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:text-cyan-500 underline transition duration-150">
-          Official React Docs: <code>useCallback</code>
-        </a>
-      </li>
-      <li>
-        <a href="https://react.dev/reference/react/useEffectEvent" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:text-cyan-500 underline transition duration-150">
-          Official React Docs: <code>useEffectEvent</code>
-        </a>
-      </li>
-      <li>
-        <a href="https://react.dev/blog/2024/02/15/react-labs-what-we-have-been-working-on-february-2024#react-compiler" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:text-cyan-500 underline transition duration-150">
-          React Blog: The React Compiler
-        </a>
-      </li>
-      <li>
-        <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:text-cyan-500 underline transition duration-150">
-          MDN: Equality comparisons and sameness
-        </a>
-      </li>
-    </ul>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <ul className="list-disc list-inside space-y-4">
+        <li>
+          <a href="https://react.dev/reference/react/useMemo" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:text-cyan-500 underline transition duration-150">
+            Official React Docs: <code>useMemo</code>
+          </a>
+        </li>
+        <li>
+          <a href="https://react.dev/reference/react/useCallback" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:text-cyan-500 underline transition duration-150">
+            Official React Docs: <code>useCallback</code>
+          </a>
+        </li>
+        <li>
+          <a href="https://react.dev/reference/react/useEffectEvent" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:text-cyan-500 underline transition duration-150">
+            Official React Docs: <code>useEffectEvent</code>
+          </a>
+        </li>
+        <li>
+          <a href="https://react.dev/blog/2024/02/15/react-labs-what-we-have-been-working-on-february-2024#react-compiler" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:text-cyan-500 underline transition duration-150">
+            React Blog: The React Compiler
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:text-cyan-500 underline transition duration-150">
+            MDN: Equality comparisons and sameness
+          </a>
+        </li>
+      </ul>
+      
+      {/* QR Code */}
+      <div className="flex flex-col items-center justify-center bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+        <img 
+          src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://github.com/Nevnet99/referential-equality-slides/blob/main/src/App.jsx&color=22d3ee&bgcolor=111827" 
+          alt="QR Code to Source Code"
+          className="rounded-lg shadow-lg mb-4"
+        />
+        <p className="text-gray-300 font-mono text-sm">Scan for Presentation Code</p>
+      </div>
+    </div>
   </SlideLayout>
 );
 
@@ -554,7 +577,7 @@ const slides = [
   Slide8_useMemo,
   Slide9_useCallback,
   Slide10_Warning, 
-  Slide10b_AIWarning, // <-- Added new slide here
+  Slide10b_AIWarning,
   Slide11_Statics,
   Slide12_EffectEvent,
   Slide13_Compiler,
@@ -603,7 +626,6 @@ export default function App() {
 
       {/* The Current Slide */}
       <div className="flex-grow">
-        {/* We use a key here to force React to re-mount the component on slide change. */}
         <CurrentSlide key={slideIndex} />
       </div>
 
